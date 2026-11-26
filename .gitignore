@@ -1,0 +1,15 @@
+.DS_Store
+.claude/settings.local.json
+
+# Rust
+firmware/*/target/
+
+# Enclosure build outputs
+enclosure/build/
+
+# KiCad
+hardware/*-backups/
+hardware/*.lck
+hardware/fp-info-cache
+hardware/*.kicad_prl
+__pycache__/

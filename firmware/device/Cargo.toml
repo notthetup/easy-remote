@@ -1,0 +1,35 @@
+[package]
+name = "easy-remote-device"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+easy-remote-core = { path = "../core" }
+esp-backtrace = { version = "0.20.0", features = ["esp32c6", "panic-handler", "println"] }
+esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32c6"] }
+esp-hal = { version = "1.2.2", features = ["esp32c6", "unstable"] }
+esp-println = { version = "0.18.0", features = ["esp32c6", "jtag-serial", "critical-section"], default-features = false }
+
+[[bin]]
+name = "remote"
+test = false
+bench = false
+
+[[bin]]
+name = "capture"
+test = false
+bench = false
+
+[lib]
+test = false
+bench = false
+
+# RMT timing and wake latency both want optimised code, also in debug builds.
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+debug = 2

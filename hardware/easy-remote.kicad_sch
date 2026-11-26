@@ -1,0 +1,19 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "5b0f2c1e-3d4a-4e6b-9c2d-1a7e8f9b0c11")
+	(paper "A4")
+	(title_block
+		(title "easy-remote")
+		(rev "0.1")
+		(comment 1 "See docs/design.md for the pin map and block diagram")
+	)
+	(lib_symbols)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

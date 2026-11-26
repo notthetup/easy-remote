@@ -1,0 +1,88 @@
+# Single source of mechanical truth for the PCB (hardware/) and the enclosure (enclosure/).
+# Units are mm. First-pass values: confirm against part datasheets and a printed fit check.
+#
+# Coordinates (PCB frame):
+#   x  across the remote, 0 on the centreline
+#   y  along the remote, 0 at the PCB edge at the USB-C end, increasing towards the IR end
+#   z  up, 0 on the PCB top surface (rocker side); the XIAO and battery hang below
+
+[enclosure]
+length = 70.0          # outer, along y
+width = 30.0           # outer, along x
+plan_radius = 10.0     # corner radius seen from above
+edge_fillet = 3.0      # rounding of the top and bottom edges
+wall = 1.6
+top = 8.0              # outer top surface (rim) height above the PCB top
+bottom = -8.7          # outer back surface below the PCB top
+pcb_clearance = 0.4    # gap between PCB edge and inner wall
+
+[pcb]
+length = 66.0
+width = 26.0
+corner_radius = 7.5
+thickness = 1.6
+y_offset = 2.0         # PCB y = 0 sits this far inside the enclosure's outer USB-C end
+
+# --- Bottom side -------------------------------------------------------------
+
+[xiao]                 # Seeed XIAO ESP32-C6, castellated, on the PCB underside, components facing down
+length = 21.0
+width = 17.8
+y = 0.0                # USB-C end of the module board, flush with the PCB edge
+pcb_thickness = 1.2
+usb_overhang = 1.3     # USB-C receptacle sticks out past the module edge (measure)
+usb_width = 9.0
+usb_height = 3.2
+antenna_keepout = 3.0  # min gap between module end (antenna) and the battery
+charge_led = [-5.0, 3.5]   # x, y of the red charge LED on the module (measure, then fix the pinhole)
+
+[battery]              # protected 502030 LiPo, under the rocker
+length = 30.0
+width = 20.0
+thickness = 5.0
+y = 24.0               # USB-C-end edge of the cell
+clearance = 0.5        # between cell and back shell
+
+# --- Top side ----------------------------------------------------------------
+
+[switch]               # 12 x 12 x 4.3 mm SMD tact switch (SMD so the underside stays clear)
+size = 12.0
+height = 4.3
+cooler_y = 17.0        # switch centres
+warmer_y = 43.0
+
+[rocker]
+length = 44.0
+width = 22.0
+thickness = 2.5
+pivot_y = 30.0         # fulcrum, midway between the switches
+switch_gap = 0.2       # paddle to switch actuator, at rest
+recess = 1.0           # paddle top sits this far below the rim
+pin_diameter = 2.0
+ridge_height = 0.6     # tactile ridge across the fulcrum
+
+[feedback_led]         # light-pipe dot between the rocker and the IR end
+y = 55.0
+light_pipe_diameter = 2.0
+
+[ir_led]               # TSAL6200, 5 mm, lying flat on the top side, dome out of the IR end
+diameter = 5.0
+body_length = 8.7
+x = -4.0              # off-centre to make room for the receiver; bosses sit outboard of both
+
+[ir_receiver]          # TSOP38238, lying flat next to the IR LED
+x = 4.5
+width = 6.0
+window = [5.0, 5.0]    # opening in the end wall (w, h)
+
+# --- Fastening ---------------------------------------------------------------
+
+[screws]               # M2 from the back, through a back-shell standoff and the PCB, into a heat-set insert
+                       # in a top-shell boss. The PCB is clamped between boss and standoff. A hook lip holds the USB-C end.
+positions = [[-10.8, 58.0], [10.8, 58.0]]
+insert_diameter = 3.2  # hole for an M2 x 3 mm heat-set insert
+insert_depth = 3.0
+boss_diameter = 5.0
+pcb_hole = 2.4         # M2 clearance hole in the PCB
+counterbore_depth = 2.0
+head_diameter = 3.8
