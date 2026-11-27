@@ -109,9 +109,9 @@ Used inside the XIAO module: GPIO3 (RF switch power), GPIO14 (antenna select), G
 
 - **IR driver.** The battery feeds the IR LED through a 15 Ω resistor (0805), and an AO3400A switches it on the low side. Peak current is about 190 mA at 4.2 V, 155 mA at 3.7 V and 130 mA at 3.3 V, all within the TSAL6200's 200 mA pulsed rating at a 38 kHz carrier. Two 22 µF ceramic capacitors (0805) sit next to the LED. In a 9 µs carrier pulse they droop about 30 mV, so the XIAO's supply is unaffected. An unfitted 1206 footprint allows a 100 µF part if bring-up shows otherwise.
 - **Second IR LED.** D2 and R6 stay in the schematic but are excluded from the board. The IR end has no room for a second 5 mm LED beside D1 and the receiver, and an angled LED would need its own opening in the shell. If range from the bed falls short, the first thing to try is a narrower-beam LED in D1's footprint (TSAL6100, ±10°).
-- **Battery.** The protected cell's leads solder to pads on the carrier. The XIAO's BAT+ and BAT− pads are on its underside, so the carrier has plated holes beneath them, soldered from the carrier's top side (the XIAO sits on the bottom side; see below).
+- **Battery.** The protected cell's leads solder flat to two SMD pads (BT1, 2.54 mm pitch) on the carrier's underside in the IR-end bay, past the receiver's leads: VBAT at x = 3.23, GND at x = 5.77, y = 60. Each lead passes between two of the receiver's pins, so the pads sit clear of the pack's end and the leads have room to bend. VBAT reaches pad 1 on the top layer between U2's pins 1 and 2 and drops through a via. GND comes from the bottom pour. The XIAO's BAT+ and BAT− pads are on its underside, so the carrier has plated holes beneath them, soldered from the carrier's top side (the XIAO sits on the bottom side; see below).
 - **Battery sense (unfitted).** An AO3401A high-side switch, driven by a 2N7002 from D7, feeds a 2 × 200 kΩ divider into A0 with 100 nF across the lower resistor. With the switch it draws nothing in sleep. With the parts fitted, it lets later BLE firmware report the battery level.
-- **Antenna.** No copper pour or battery under the XIAO's ceramic antenna end, to keep BLE an option.
+- **Antenna.** A rule area excludes pads, tracks, vias and copper fills on both carrier layers beneath the XIAO's ceramic antenna. The cooler switch sits 1.25 mm closer to the rocker pivot to clear it. The battery starts 3 mm beyond the module.
 - **Test pads.** 3V3, GND, VBAT and the unused GPIOs, for current measurements and bring-up. The IR gate has no test pad of its own (TP4 is excluded from the board, as there is no room for it beside the gate); probe it on R4 pad 1.
 
 ### Bill of materials
@@ -121,7 +121,7 @@ References match `hardware/easy-remote.kicad_sch`. LCSC numbers are JLC basic or
 | Ref | Part | LCSC | Fitted by |
 |---|---|---|---|
 | U1 | Seeed XIAO ESP32-C6 | – | Hand (castellated) |
-| BT1 | Protected LiPo 502030, 250–300 mAh, with leads | – | Hand |
+| BT1 | Protected LiPo 502030, 250–300 mAh, with leads, 30 mm or less overall (the enclosure takes up to 31.6 mm) | – | Hand |
 | SW1, SW2 | Omron B3S-1000, 6 × 6 × 4.3 mm SMD tact switch, 1.47 N (SMD keeps the underside clear for the XIAO and battery) | – | Hand |
 | D1 | Vishay TSAL6200, 940 nm, 5 mm | – | Hand |
 | D2 | TSAL6200 (second LED) | – | Not on board |
@@ -162,12 +162,13 @@ With 80 % of a 300 mAh cell usable, that gives 5 to 11 months, ignoring self-dis
 
 ### Form
 
-The body is a rocker-style shell, 70 × 30 × 16.7 mm in the first-pass CAD, printed in PETG with generous radii. The IR LED (4 mm left of centre) looks out of the top end. The IR receiver (4.5 mm right of centre) lies on its back beside it with the lens facing up. Standing upright it would be 6.95 mm tall, more than the 6.4 mm inside the top shell, and lying flat it can't face the end wall. It has no opening in the shell, because the `capture` binary only runs during bring-up, with the top shell off. USB-C sits 0.7 mm back from the bottom end face.
+The body is a rocker-style shell, 70 × 30 × 16.7 mm in the first-pass CAD, printed in PLA with generous radii. The IR LED (4 mm left of centre) looks out of the top end. The IR receiver (4.5 mm right of centre) lies on its back beside it with the lens facing up. Standing upright it would be 6.95 mm tall, more than the 6.4 mm inside the top shell, and lying flat it can't face the end wall. It has no opening in the shell, because the `capture` binary only runs during bring-up, with the top shell off. USB-C sits 0.7 mm back from the bottom end face.
 
-- **Rocker.** A single PETG paddle with side pins that sit in slots in the top shell, and a fulcrum rib underneath. The pins are trapped once the shell is closed, so the paddle can't be pried out. Each end of the paddle rests about 0.2 mm above its switch, so neither switch is preloaded and pressing the middle does nothing.
-- **Touch cues.** The paddle's top half is printed orange with an embossed sun, the bottom half blue with an embossed snowflake. The reliefs stand 0.4 mm proud. The build writes the two halves as `rocker_warm` and `rocker_cool` for a two-colour print. A raised ridge across the fulcrum marks the split. The paddle sits about 1 mm below a raised rim, so lying on the remote or squeezing it against a mattress can't press it, but a fingertip can.
+- **Rocker.** A single PLA paddle with side pins that sit in slots in the top shell, and a fulcrum rib underneath. The pins are trapped once the shell is closed, so the paddle can't be pried out. Each end of the paddle rests about 0.2 mm above its switch, so neither switch is preloaded and pressing the middle does nothing.
+- **Touch cues.** The paddle's top half is printed orange with a debossed sun, the bottom half blue with a debossed snowflake, both 0.5 mm deep. A 0.5 mm groove across the fulcrum marks the split. The cues are debossed rather than raised so the paddle prints face down with no supports, which also leaves the surface that presses the switches clean and accurate. The build writes the two halves as `rocker_warm` and `rocker_cool` for a two-colour print. The paddle sits 1 mm below a raised rim, so lying on the remote or squeezing it against a mattress can't press it, but a fingertip can.
 - **Light pipes.** A 2 mm light-pipe dot in the top shell between the rocker and the IR end shows the feedback LED. A pinhole light pipe in the back shell near USB-C shows the XIAO's red charging LED: flashing while charging, off when full.
-- **Closing.** Two M2 screws go in from the back near the IR end. Each passes through a back-shell standoff and the PCB into a brass heat-set insert in a top-shell boss, so the PCB is clamped between boss and standoff. The screw heads sit in counterbores. At the USB-C end, where the XIAO leaves no room for a screw, a snap hook on each side wall holds the shells together. Each hook hangs from the top shell through a notch in the PCB edge, flexes inward as the back shell goes on, and its barb catches a groove in the back shell's side wall. The barb's top face slopes at about 30°, so a firm pull releases it once the screws are out. The hook is 1 mm thick with about 6 mm of free length, which keeps the bending strain near 2 %, fine for PETG. A lap joint runs round the split line: the back shell's inner half-wall rises 1 mm into a rebate in the top shell, so the seam has no straight path in.
+- **Closing.** Two M2 × 10 socket head screws go in from the back near the IR end. Each passes through a back-shell standoff and the PCB into an M2 × 3 brass heat-set insert in a top-shell boss, so the PCB is clamped between boss and standoff. The insert hole is 4.5 mm deep so the screw tip clears its bottom, and the screw heads sit in counterbores. Bosses and standoffs are joined to the side wall by a web. At the USB-C end, where the XIAO leaves no room for a screw, a snap hook on each side wall holds the shells together. Each hook hangs from the top shell through a notch in the PCB edge, flexes inward as the back shell goes on, and its barb catches a groove in the back shell's side wall. The barb's top face slopes at about 30°, so a firm pull releases it once the screws are out. The hooks print upright, so they bend across the layer lines, PLA's weakest direction. Each arm is therefore long and thin: 0.75 mm thick, hanging from a root block under the roof with about 7.7 mm of free length and a 0.4 mm gap to the wall. Snapping on strains it about 0.7 %, well inside what PLA layers take. A no-flex hook-and-swing catch was considered and dropped: it only works at the end wall, which the USB-C opening and the PCB edge leave no room for. A lap joint runs round the split line: the back shell's inner half-wall rises 1 mm into a rebate in the top shell, with 0.15 mm clearance, so the seam has no straight path in.
+- **Battery.** The pack sits under the rocker on a 0.5 mm foam pad, top face against the PCB underside. A 2 mm fence on the back-shell floor locates it, open at the IR end apart from two corner stops. Each lead leaves the protection board at mid-height, passes under the receiver's lead stubs (0.6 mm clear), S-bends up against the PCB, and has its last 2 mm stripped and soldered along its BT1 pad. The build models the pack, its leads, the PCB, the XIAO and the IR parts' lead stubs, and prints a fit report. The longest pack that fits is 31.6 mm, limited by the screw standoffs.
 
 ### Layout and stack-up
 
@@ -185,6 +186,14 @@ flowchart TB
     end
     TopSide --- PCB[Carrier PCB 1.6 mm] --- BottomSide
 ```
+
+### Printing
+
+Parts are sized for a Bambu A1 Mini (180 mm cube) in PLA with a 0.4 mm nozzle; all three fit on one plate. A tougher PLA (PLA+ or Bambu PLA Tough) gives more margin against drops at no extra printing effort. PLA softens at 55–60 °C, so keep the remote off sunny windowsills. The STLs come out of the build already in print orientation: the top shell and the paddle face down, the back shell back down. None needs supports. Each rim that lies on the bed is a 3 mm fillet cut back to a 45° bevel where the fillet would overhang more steeply. The only bridges are the USB-C opening, the counterbore ceilings, and the debossed cues and groove, all 10 mm or shorter.
+
+- **Paddle colours.** Load `rocker_warm` and `rocker_cool` together as one object with two parts and assign the two AMS lite slots. The fulcrum rib belongs to the cool half, so the filament changes stop after the first 2.7 mm.
+- **Snap hooks.** These print upright and bend across the layer lines. The long arm keeps the strain near 0.7 % (the build prints the figure), so plain PLA settings are fine. If a hook does crack, the screws still hold the shells.
+- **Seam skin.** The top shell's outer wall is 0.7 mm thick at the rebate. Bambu Studio's default Arachne wall generator prints it as two narrow lines.
 
 | Layer (top to bottom) | Thickness |
 |---|---|
@@ -223,6 +232,7 @@ The encoder, decoder and setpoint logic live in `firmware/core` with host-side u
 | Range or aim from the bed | Test from the child's bed position | Narrower-beam LED (TSAL6100) in D1's footprint |
 | Accidental presses in bed | Lie on it, roll it under a pillow | Raise the rim or use a firmer switch |
 | Charging LED not visible | Inspect the printed light pipe | Reposition the pinhole or use a clear insert |
+| Battery pack longer than specified | Measure the pack, protection board included, before fitting: the enclosure takes up to 31.6 mm. Many 502030 packs are specified up to 33 mm | A shorter pack (for example 502025), or move the screw standoffs |
 
 ## Plan
 

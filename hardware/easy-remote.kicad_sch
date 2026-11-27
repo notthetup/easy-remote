@@ -8038,7 +8038,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Wire:SolderWire-0.15sqmm_1x02_P4mm_D0.5mm_OD1.5mm"
+		(property "Footprint" "easy-remote:SolderWire_SMD_1x02_P2.54mm"
 			(at 25.4 36.576 90)
 			(hide yes)
 			(show_name no)
@@ -10057,7 +10057,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "OptoDevice:Vishay_MINICAST-3Pin"
+		(property "Footprint" "easy-remote:TSOP38238_Horizontal_LensUp"
 			(at 128.27 102.235 0)
 			(hide yes)
 			(show_name no)
@@ -10507,7 +10507,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm"
+		(property "Footprint" "easy-remote:TSAL6200_Horizontal_O2.27mm_Z3mm"
 			(at 203.2 46.99 0)
 			(hide yes)
 			(show_name no)
