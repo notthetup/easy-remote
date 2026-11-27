@@ -20,7 +20,7 @@
 
 # The IR LED pulse path (about 190 mA): 0.5 mm wherever it fits.
 (rule "Power path width"
-	(condition "A.Type == 'Track' && (A.NetName == '/VBAT' || A.NetName == '/IR_K' || A.NetName == '/IR_A1')")
+	(condition "A.Type == 'Track' && (A.NetName == 'VBAT' || A.NetName == '/IR_K' || A.NetName == '/IR_A1')")
 	(constraint track_width (min 0.2mm) (opt 0.5mm)))
 
 # The back-side test pads sit 0.36 mm inside the XIAO footprint's courtyard. They are flat pads beside the
