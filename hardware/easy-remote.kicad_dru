@@ -1,0 +1,32 @@
+(version 1)
+
+# JLCPCB 2-layer standard process, with some margin over their minimums.
+(rule "JLC hole size"
+	(constraint hole_size (min 0.3mm)))
+(rule "JLC annular ring"
+	(constraint annular_width (min 0.13mm)))
+(rule "JLC hole to hole"
+	(constraint hole_to_hole (min 0.5mm)))
+(rule "JLC track width"
+	(condition "A.Type == 'Track'")
+	(constraint track_width (min 0.15mm)))
+# Board clearance. JLC's minimum is 0.13 mm; 0.2 mm is this board's own rule and leaves margin.
+(rule "Copper clearance"
+	(constraint clearance (min 0.2mm)))
+(rule "JLC silkscreen text"
+	(layer "?.Silkscreen")
+	(constraint text_thickness (min 0.15mm))
+	(constraint text_height (min 0.8mm)))
+
+# The IR LED pulse path (about 190 mA): 0.5 mm wherever it fits.
+(rule "Power path width"
+	(condition "A.Type == 'Track' && (A.NetName == '/VBAT' || A.NetName == '/IR_K' || A.NetName == '/IR_A1')")
+	(constraint track_width (min 0.2mm) (opt 0.5mm)))
+
+# The back-side test pads sit 0.36 mm inside the XIAO footprint's courtyard. They are flat pads beside the
+# castellations with nothing to collide (the module body stops 0.8 mm short), and moving them out would bring
+# their copper within 0.5 mm of the hook notches.
+(rule "Test pads beside the XIAO"
+	(condition "(A.Reference == 'U1' && B.Reference == 'TP*') || (B.Reference == 'U1' && A.Reference == 'TP*')")
+	(constraint courtyard_clearance (min 0mm))
+	(severity ignore))
