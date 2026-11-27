@@ -107,8 +107,8 @@ Used inside the XIAO module: GPIO3 (RF switch power), GPIO14 (antenna select), G
 
 ### Circuit notes
 
-- **IR driver.** The battery feeds the IR LED through a 15 Ω resistor (1206, for pulse power), and an AO3400A switches it on the low side. Peak current is about 190 mA at 4.2 V, 155 mA at 3.7 V and 130 mA at 3.3 V, all within the TSAL6200's 200 mA pulsed rating at a 38 kHz carrier. Two 22 µF ceramic capacitors (0805) sit next to the LED. In a 9 µs carrier pulse they droop about 30 mV, so the XIAO's supply is unaffected. An unfitted 1206 footprint allows a 100 µF part if bring-up shows otherwise.
-- **Second IR LED.** An unfitted footprint for a second TSAL6200 and its resistor, angled about 20° upward, shares Q1. Fit it only if testing from the bed shows missed presses.
+- **IR driver.** The battery feeds the IR LED through a 15 Ω resistor (0805), and an AO3400A switches it on the low side. Peak current is about 190 mA at 4.2 V, 155 mA at 3.7 V and 130 mA at 3.3 V, all within the TSAL6200's 200 mA pulsed rating at a 38 kHz carrier. Two 22 µF ceramic capacitors (0805) sit next to the LED. In a 9 µs carrier pulse they droop about 30 mV, so the XIAO's supply is unaffected. An unfitted 1206 footprint allows a 100 µF part if bring-up shows otherwise.
+- **Second IR LED.** D2 and R6 stay in the schematic but are excluded from the board. The IR end has no room for a second 5 mm LED beside D1 and the receiver, and an angled LED would need its own opening in the shell. If range from the bed falls short, the first thing to try is a narrower-beam LED in D1's footprint (TSAL6100, ±10°).
 - **Battery.** The protected cell's leads solder to pads on the carrier. The XIAO's BAT+ and BAT− pads are on its underside, so the carrier has plated holes beneath them, soldered from the carrier's top side (the XIAO sits on the bottom side; see below).
 - **Battery sense (unfitted).** An AO3401A high-side switch, driven by a 2N7002 from D7, feeds a 2 × 200 kΩ divider into A0 with 100 nF across the lower resistor. With the switch it draws nothing in sleep. With the parts fitted, it lets later BLE firmware report the battery level.
 - **Antenna.** No copper pour or battery under the XIAO's ceramic antenna end, to keep BLE an option.
@@ -116,20 +116,35 @@ Used inside the XIAO module: GPIO3 (RF switch power), GPIO14 (antenna select), G
 
 ### Bill of materials
 
-| Ref | Part | Qty | Fitted by |
-|---|---|---|---|
-| U1 | Seeed XIAO ESP32-C6 | 1 | Hand (castellated) |
-| BT1 | Protected LiPo 502030, 250–300 mAh, with leads | 1 | Hand |
-| SW1, SW2 | 12 × 12 × 4.3 mm SMD tact switch, about 1.5 N (SMD keeps the underside clear for the XIAO and battery) | 2 | Hand |
-| D1 | Vishay TSAL6200, 940 nm, 5 mm | 1 | Hand |
-| D2 | TSAL6200 (angled) | 0 | Unfitted |
-| U2 | Vishay TSOP38238 | 1 | Hand |
-| D3 | Dim green LED, 0603, low Vf (yellow-green) | 1 | JLC |
-| Q1 | AO3400A, SOT-23 | 1 | JLC |
-| Q2, Q3 | AO3401A, 2N7002 (battery sense) | 0 | Unfitted |
-| R, C | 15 Ω 1206; 100 Ω, 1 kΩ, 100 kΩ ×3, 200 kΩ ×2 (unfitted); 22 µF ×2, 100 nF ×4 | – | JLC |
+References match `hardware/easy-remote.kicad_sch`. LCSC numbers are JLC basic or preferred parts, so economic assembly adds no extended-part fees.
 
-The exact switch, cell and LED parts are chosen at the schematic stage. Part availability on JLC decides between equivalents.
+| Ref | Part | LCSC | Fitted by |
+|---|---|---|---|
+| U1 | Seeed XIAO ESP32-C6 | – | Hand (castellated) |
+| BT1 | Protected LiPo 502030, 250–300 mAh, with leads | – | Hand |
+| SW1, SW2 | Omron B3S-1000, 6 × 6 × 4.3 mm SMD tact switch, 1.47 N (SMD keeps the underside clear for the XIAO and battery) | – | Hand |
+| D1 | Vishay TSAL6200, 940 nm, 5 mm | – | Hand |
+| D2 | TSAL6200 (second LED) | – | Not on board |
+| U2 | Vishay TSOP38238 | – | Hand |
+| D3 | KENTO KT-0805G green LED, 0805 | C2297 | JLC |
+| Q1 | AO3400A, SOT-23 | C20917 | JLC |
+| Q2, Q3 | AO3401A, 2N7002 (battery sense) | C15127, C8545 | Unfitted |
+| R5 | 15 Ω 0805 | C17480 | JLC |
+| R6 | 15 Ω 0805 (second IR LED) | C17480 | Not on board |
+| R3 | 100 Ω 0603 | C22775 | JLC |
+| R7 | 1 kΩ 0603 | C21190 | JLC |
+| R1, R2, R4 | 100 kΩ 0603 | C25803 | JLC |
+| R8, R11 | 100 kΩ 0603 (battery sense gate pull-up and pull-down) | C25803 | Unfitted |
+| R9, R10 | 200 kΩ 0603 | C25811 | Unfitted |
+| C1, C2, C6 | 100 nF 0603 | C14663 | JLC |
+| C7 | 100 nF 0603 | C14663 | Unfitted |
+| C3, C4 | 22 µF 25 V 0805 | C45783 | JLC |
+| C5 | 100 µF 1206 | C15008 | Unfitted |
+| TP1–TP7 | 1.5 mm test pads: 3V3, GND, VBAT, IR gate, D8–D10 | – | – |
+
+The 15 Ω resistor is 0805 rather than 1206 because JLC's basic library has no 15 Ω 1206. Its average dissipation during a 0.33 s transmission is about 80 mW, within the 0805's 125 mW rating. JLC's basic library has no yellow-green LED, so D3 is the basic green 0805 part. At about 2.7 V forward voltage, 1 kΩ gives roughly 0.6 mA, a dim glow that bring-up can tune.
+
+The XIAO footprint (`hardware/lib/easy-remote.pretty/XIAO-ESP32C6-Carrier`) takes its pad positions from Seeed's official `XIAO-ESP32-C6-SMD` and turns BAT+ and BAT− into plated holes. The symbol library is Seeed's, copied into `hardware/lib/`.
 
 ### Power budget
 
@@ -146,12 +161,12 @@ With 80 % of a 300 mAh cell usable, that gives 5 to 11 months, ignoring self-dis
 
 ### Form
 
-The body is a rocker-style shell, 70 × 30 × 16.7 mm in the first-pass CAD, printed in PETG with generous radii. The IR LED (4 mm left of centre) and the receiver (4.5 mm right of centre) look out of the top end. USB-C sits 0.7 mm back from the bottom end face.
+The body is a rocker-style shell, 70 × 30 × 16.7 mm in the first-pass CAD, printed in PETG with generous radii. The IR LED (4 mm left of centre) looks out of the top end. The IR receiver (4.5 mm right of centre) lies on its back beside it with the lens facing up. Standing upright it would be 6.95 mm tall, more than the 6.4 mm inside the top shell, and lying flat it can't face the end wall. It has no opening in the shell, because the `capture` binary only runs during bring-up, with the top shell off. USB-C sits 0.7 mm back from the bottom end face.
 
 - **Rocker.** A single PETG paddle with side pins that sit in slots in the top shell, and a fulcrum rib underneath. The pins are trapped once the shell is closed, so the paddle can't be pried out. Each end of the paddle rests about 0.2 mm above its switch, so neither switch is preloaded and pressing the middle does nothing.
-- **Touch cues.** The top half is printed orange with an embossed sun, the bottom half blue with an embossed snowflake. A raised ridge across the fulcrum marks the split. The paddle sits about 1 mm below a raised rim, so lying on the remote or squeezing it against a mattress can't press it, but a fingertip can.
+- **Touch cues.** The paddle's top half is printed orange with an embossed sun, the bottom half blue with an embossed snowflake. The reliefs stand 0.4 mm proud. The build writes the two halves as `rocker_warm` and `rocker_cool` for a two-colour print. A raised ridge across the fulcrum marks the split. The paddle sits about 1 mm below a raised rim, so lying on the remote or squeezing it against a mattress can't press it, but a fingertip can.
 - **Light pipes.** A 2 mm light-pipe dot in the top shell between the rocker and the IR end shows the feedback LED. A pinhole light pipe in the back shell near USB-C shows the XIAO's red charging LED: flashing while charging, off when full.
-- **Closing.** Two M2 screws go in from the back near the IR end. Each passes through a back-shell standoff and the PCB into a brass heat-set insert in a top-shell boss, so the PCB is clamped between boss and standoff. The screw heads sit in counterbores. A hook lip holds the shells together at the USB-C end, where the XIAO leaves no room for a screw.
+- **Closing.** Two M2 screws go in from the back near the IR end. Each passes through a back-shell standoff and the PCB into a brass heat-set insert in a top-shell boss, so the PCB is clamped between boss and standoff. The screw heads sit in counterbores. At the USB-C end, where the XIAO leaves no room for a screw, a snap hook on each side wall holds the shells together. Each hook hangs from the top shell through a notch in the PCB edge, flexes inward as the back shell goes on, and its barb catches a groove in the back shell's side wall. The barb's top face slopes at about 30°, so a firm pull releases it once the screws are out. The hook is 1 mm thick with about 6 mm of free length, which keeps the bending strain near 2 %, fine for PETG. A lap joint runs round the split line: the back shell's inner half-wall rises 1 mm into a rebate in the top shell, so the seam has no straight path in.
 
 ### Layout and stack-up
 
@@ -175,7 +190,7 @@ flowchart TB
 | Rim above paddle | about 1.0 mm |
 | Paddle | 2.5 mm |
 | Switch-to-paddle gap | 0.2 mm |
-| 12 × 12 tact switch | 4.3 mm |
+| 6 × 6 tact switch | 4.3 mm |
 | Carrier PCB | 1.6 mm |
 | Battery or XIAO | 5.0 mm |
 | Clearance | 0.5 mm |
@@ -204,7 +219,7 @@ The encoder, decoder and setpoint logic live in `firmware/core` with host-side u
 | KM09G uses a different protocol | Run the `capture` binary and compare against the 144-bit layout | Adjust the encoder, or replay captured frames per setpoint |
 | Rust deep-sleep current about 3× ESP-IDF | Measure on BAT with a PPK2 or similar; check RF switch (GPIO3) and pin states | ESP-IDF in C |
 | Wake latency feels slow | Toggle a GPIO at the start of `main` and measure press → first IR mark (target under 150 ms) | Custom bootloader with deep-sleep validation skipped |
-| Range or aim from the bed | Test from the child's bed position | Fit the second angled IR LED |
+| Range or aim from the bed | Test from the child's bed position | Narrower-beam LED (TSAL6100) in D1's footprint |
 | Accidental presses in bed | Lie on it, roll it under a pillow | Raise the rim or use a firmer switch |
 | Charging LED not visible | Inspect the printed light pipe | Reposition the pinhole or use a clear insert |
 
@@ -229,4 +244,4 @@ flowchart LR
 3. Draw the schematic and PCB in KiCad 10 in parallel with the FreeCAD enclosure, both driven from `dimensions.toml`. Print a shell and a 1.6 mm dummy board to check fit before ordering.
 4. Write the firmware encoder and setpoint logic with host tests while the boards are being made.
 5. Order the PCBs from JLC with economic assembly.
-6. Bring-up in this order: `capture` against the KM09G, then IR transmit, sleep current, wake latency, and finally a range test from the bed.
+6. Bring-up in this order: `capture` against the KM09G (top shell off, original remote held over the receiver), then IR transmit, sleep current, wake latency, and finally a range test from the bed.

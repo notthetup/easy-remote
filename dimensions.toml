@@ -45,11 +45,11 @@ clearance = 0.5        # between cell and back shell
 
 # --- Top side ----------------------------------------------------------------
 
-[switch]               # 12 x 12 x 4.3 mm SMD tact switch (SMD so the underside stays clear)
-size = 12.0
+[switch]               # Omron B3S-1000, 6 x 6 x 4.3 mm SMD tact switch (SMD so the underside stays clear)
+size = 6.0
 height = 4.3
-cooler_y = 17.0        # switch centres
-warmer_y = 43.0
+cooler_y = 23.0        # switch centres, 7 mm either side of the pivot; the cooler one clears the XIAO's BAT holes (y = 16.1)
+warmer_y = 37.0
 
 [rocker]
 length = 44.0
@@ -62,23 +62,25 @@ pin_diameter = 2.0
 ridge_height = 0.6     # tactile ridge across the fulcrum
 
 [feedback_led]         # light-pipe dot between the rocker and the IR end
-y = 55.0
+y = 54.5
 light_pipe_diameter = 2.0
 
 [ir_led]               # TSAL6200, 5 mm, lying flat on the top side, dome out of the IR end
 diameter = 5.0
 body_length = 8.7
-x = -4.0              # off-centre to make room for the receiver; bosses sit outboard of both
+x = -4.0               # off-centre to make room for the receiver; bosses sit outboard of both
+z = 3.0                # centre height above the PCB (KiCad LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm)
 
-[ir_receiver]          # TSOP38238, lying flat next to the IR LED
+[ir_receiver]          # TSOP38238 on its back, lens up, next to the IR LED. No opening in the shell: the capture
+                       # binary runs during bring-up with the top shell off
 x = 4.5
-width = 6.0
-window = [5.0, 5.0]    # opening in the end wall (w, h)
+y = 58.0               # pad row; the body lies towards the IR end
+height = 4.8           # body thickness lying flat, under the 6.4 mm inside the top shell
 
 # --- Fastening ---------------------------------------------------------------
 
 [screws]               # M2 from the back, through a back-shell standoff and the PCB, into a heat-set insert
-                       # in a top-shell boss. The PCB is clamped between boss and standoff. A hook lip holds the USB-C end.
+                       # in a top-shell boss. The PCB is clamped between boss and standoff. Snap hooks hold the USB-C end.
 positions = [[-10.8, 58.0], [10.8, 58.0]]
 insert_diameter = 3.2  # hole for an M2 x 3 mm heat-set insert
 insert_depth = 3.0
@@ -86,3 +88,20 @@ boss_diameter = 5.0
 pcb_hole = 2.4         # M2 clearance hole in the PCB
 counterbore_depth = 2.0
 head_diameter = 3.8
+
+[hook]                 # snap hook on each side wall at the USB-C end: hangs from the top shell through a notch in the
+                       # PCB edge and its barb catches a groove in the back shell's side wall
+y = 8.5                # USB-C-end edge of each hook (the straight side wall starts at y = 8)
+length = 4.0
+thickness = 1.0
+depth = 4.0            # hook tip below the PCB underside
+barb = 0.5
+pcb_notch = 0.3        # clearance around the hook; PCB notch spans |x| >= 13.4 - 0.15 - thickness - pcb_notch
+
+[lip]                  # lap joint at the split: the back shell's inner half-wall rises into a rebate in the top shell
+width = 0.8
+height = 1.0
+clearance = 0.1
+
+[relief]               # embossed sun on the warmer half of the paddle, snowflake on the cooler half
+height = 0.4
