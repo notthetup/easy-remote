@@ -7,8 +7,8 @@ A rechargeable two-button (rocker) IR remote that lets a child make a Mitsubishi
 - `dimensions.toml`: mechanical source of truth shared by the PCB and the enclosure.
 - `firmware/core`: setpoint logic and the Mitsubishi 144-bit encoder and decoder. Plain `no_std` Rust, tested on the host.
 - `firmware/device`: ESP32-C6 binaries on esp-hal 1.2, `remote` and `capture`.
-- `enclosure/build.py`: FreeCAD script that generates the shells and rocker.
-- `hardware/`: KiCad 10 project.
+- [Enclosure](enclosure/README.md) explains the FreeCAD model, printing and fit checks.
+- [PCB](hardware/README.md) shows the KiCad layout and explains how to prepare the board for fabrication and assembly.
 
 ## Commands
 
