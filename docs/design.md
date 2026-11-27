@@ -147,6 +147,19 @@ The 15 Ω resistor is 0805 rather than 1206 because JLC's basic library has no 1
 
 The XIAO footprint (`hardware/lib/easy-remote.pretty/XIAO-ESP32C6-Carrier`) takes its pad positions from Seeed's official `XIAO-ESP32-C6-SMD` and turns BAT+ and BAT− into plated holes. The symbol library is Seeed's, copied into `hardware/lib/`.
 
+### Shopping list
+
+JLC assembles the parts marked JLC above. Everything else is bought separately:
+
+- Seeed XIAO ESP32-C6
+- Vishay TSAL6200 IR LED
+- Vishay TSOP38238 IR receiver (only needed for bring-up; it stays unfitted in the finished remote)
+- 2× Omron B3S-1000 tact switches, or the stiffer B3S-1002 if the rocker feels too light
+- Protected 502030 LiPo with leads, 30 mm or less overall (measure it: the enclosure takes up to 31.6 mm)
+- 2× M2 × 10 socket head screws and 2× M2 × 3 brass heat-set inserts
+- 0.5 mm foam pad for under the battery
+- PLA (PLA+ or Bambu PLA Tough for drop margin) for the shells, plus orange and blue PLA for the paddle halves
+
 ### Power budget
 
 | Item | Assumption | Per day |
