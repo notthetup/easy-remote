@@ -112,7 +112,7 @@ Used inside the XIAO module: GPIO3 (RF switch power), GPIO14 (antenna select), G
 - **Battery.** The protected cell's leads solder to pads on the carrier. The XIAO's BAT+ and BAT− pads are on its underside, so the carrier has plated holes beneath them, soldered from the carrier's top side (the XIAO sits on the bottom side; see below).
 - **Battery sense (unfitted).** An AO3401A high-side switch, driven by a 2N7002 from D7, feeds a 2 × 200 kΩ divider into A0 with 100 nF across the lower resistor. With the switch it draws nothing in sleep. With the parts fitted, it lets later BLE firmware report the battery level.
 - **Antenna.** No copper pour or battery under the XIAO's ceramic antenna end, to keep BLE an option.
-- **Test pads.** 3V3, GND, VBAT, the IR gate and the unused GPIOs, for current measurements and bring-up.
+- **Test pads.** 3V3, GND, VBAT and the unused GPIOs, for current measurements and bring-up. The IR gate has no test pad of its own (TP4 is excluded from the board, as there is no room for it beside the gate); probe it on R4 pad 1.
 
 ### Bill of materials
 
@@ -140,7 +140,8 @@ References match `hardware/easy-remote.kicad_sch`. LCSC numbers are JLC basic or
 | C7 | 100 nF 0603 | C14663 | Unfitted |
 | C3, C4 | 22 µF 25 V 0805 | C45783 | JLC |
 | C5 | 100 µF 1206 | C15008 | Unfitted |
-| TP1–TP7 | 1.5 mm test pads: 3V3, GND, VBAT, IR gate, D8–D10 | – | – |
+| TP1–TP3, TP5–TP7 | 1.5 mm test pads: 3V3, GND, VBAT, D8–D10 | – | – |
+| TP4 | IR gate test pad | – | Not on board |
 
 The 15 Ω resistor is 0805 rather than 1206 because JLC's basic library has no 15 Ω 1206. Its average dissipation during a 0.33 s transmission is about 80 mW, within the 0805's 125 mW rating. JLC's basic library has no yellow-green LED, so D3 is the basic green 0805 part. At about 2.7 V forward voltage, 1 kΩ gives roughly 0.6 mA, a dim glow that bring-up can tune.
 

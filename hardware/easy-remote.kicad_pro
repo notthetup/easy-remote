@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "0.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -662,13 +662,18 @@
       {
         "filename": "easy-remote.kicad_sch",
         "name": "easy-remote",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "5b0f2c1e-3d4a-4e6b-9c2d-1a7e8f9b0c11"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "5b0f2c1e-3d4a-4e6b-9c2d-1a7e8f9b0c11",
+      "easy-remote"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {
