@@ -126,8 +126,10 @@ top = top.removeSplitter()
 
 # USB-C opening; the receptacle hangs below the XIAO, which hangs below the PCB.
 usb_z = split - xiao["pcb_thickness"] - xiao["usb_height"] / 2
-back = back.cut(Part.makeBox(xiao["usb_width"] + 0.6, w + 2, xiao["usb_height"] + 0.6,
-                             V(-(xiao["usb_width"] + 0.6) / 2, y0 - 1, usb_z - (xiao["usb_height"] + 0.6) / 2)))
+usb_opening_height = xiao["usb_height"] + 0.6
+usb_bottom_extra = xiao["usb_opening_bottom_extra"]
+back = back.cut(Part.makeBox(xiao["usb_width"] + 0.6, w + 2, usb_opening_height + usb_bottom_extra,
+                             V(-(xiao["usb_width"] + 0.6) / 2, y0 - 1, usb_z - usb_opening_height / 2 - usb_bottom_extra)))
 
 # Charge LED pinhole.
 cx, cy = xiao["charge_led"]
