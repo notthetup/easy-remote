@@ -11,7 +11,7 @@ Coordinates are the PCB frame from dimensions.toml: x across, y along from the U
 
 Printed parts: top and back shells with a lap joint at the split, rocker opening, light pipes, IR LED and USB-C
 openings, bosses and standoffs, USB-C end snap hooks and a battery cradle; and the rocker paddle with its fulcrum rib,
-retaining pins and debossed sun and snowflake. The paddle is also written as two halves, rocker_warm and rocker_cool,
+retaining pins and a center groove. The paddle is also written as two halves, rocker_warm and rocker_cool,
 for a two-colour print. Reference parts (not printed): the carrier PCB, the XIAO, the battery pack and its leads.
 The script ends with a fit report on the battery and its leads.
 
@@ -34,7 +34,7 @@ with open(os.path.join(HERE, "..", "dimensions.toml"), "rb") as f:
     D = tomllib.load(f)
 enc, pcb, xiao, bat, sw, rk = D["enclosure"], D["pcb"], D["xiao"], D["battery"], D["switch"], D["rocker"]
 led, irl, rx, scr = D["feedback_led"], D["ir_led"], D["ir_receiver"], D["screws"]
-hk, lip, rel = D["hook"], D["lip"], D["relief"]
+hk, lip = D["hook"], D["lip"]
 
 
 def rounded_box(width, length, x0, y0, z0, z1, r):
@@ -68,14 +68,6 @@ def x_cyl(d, x0, x1, y, z):
 
 def y_cyl(d, x, y0, y1, z):
     return Part.makeCylinder(d / 2, y1 - y0, V(x, y0, z), V(0, 1, 0))
-
-
-def bar(length, width, h, z, angle, x=0.0, y=0.0, r0=0.0):
-    """Flat bar of the given length from radius r0 outward along angle (degrees), centred on (x, y)."""
-    b = Part.makeBox(length, width, h, V(r0, -width / 2, z))
-    b.rotate(V(0, 0, 0), V(0, 0, 1), angle)
-    b.translate(V(x, y, 0))
-    return b
 
 
 def tube(points, d):
@@ -213,19 +205,7 @@ paddle = paddle.fuse(x_cyl(rk["pin_diameter"], -rk["width"] / 2 - 1.8, rk["width
 # Tactile groove across the fulcrum.
 paddle = paddle.cut(x_cyl(2.0, -rk["width"] / 2 + 2, rk["width"] / 2 - 2, pivot, p_top + 1.0 - rk["groove_depth"]))
 
-# Touch cues, debossed so the face prints flat on the bed: a sun on the warmer half, a snowflake on the cooler one.
-z, h = p_top - rel["depth"], rel["depth"] + 1
-yw, yc = pivot + rel["offset"], pivot - rel["offset"]
-sun = cyl(5.0, 0, yw, z, z + h)
-for a in range(0, 360, 45):
-    sun = sun.fuse(bar(2.0, 1.2, h, z, a, 0, yw, 3.3))
-snow = cyl(1.6, 0, yc, z, z + h)
-for a in range(0, 360, 60):
-    snow = snow.fuse(bar(4.6, 1.0, h, z, a, 0, yc))
-    tx, ty = 3.0 * math.cos(math.radians(a)), 3.0 * math.sin(math.radians(a))
-    for s in (-45, 45):
-        snow = snow.fuse(bar(1.6, 1.0, h, z, a + s, tx, yc + ty))
-paddle = paddle.cut(sun).cut(snow).removeSplitter()
+paddle = paddle.removeSplitter()
 
 # Colour halves, split at the pivot. The rib below the pins goes wholly to the cool half, so the printer only swaps
 # filament for the first 2.7 mm of the face-down print.

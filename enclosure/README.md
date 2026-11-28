@@ -1,6 +1,6 @@
 # Enclosure
 
-The enclosure is a 70 × 30 × 16.7 mm PLA shell with a recessed rocker. The warm end has a sun, the cool end has a snowflake, and a groove marks the pivot. A rib under the rocker bears on the PCB and the top shell traps the rocker's side pins. The raised rim helps keep both switches from being pressed accidentally.
+The enclosure is a 70 × 30 × 16.7 mm PLA shell with a recessed rocker. The warm and cool ends have flat faces for glow-in-the-dark stickers. A groove marks the pivot. A rib under the rocker bears on the PCB and the top shell traps the rocker's side pins. The raised rim helps keep both switches from being pressed accidentally.
 
 ![FreeCAD view of the assembled enclosure and its orange and blue rocker](images/enclosure-assembled.png)
 

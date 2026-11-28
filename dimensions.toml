@@ -119,8 +119,3 @@ pcb_notch = 0.3        # clearance around the hook; PCB notch spans |x| >= 13.4 
 width = 0.8
 height = 1.0
 clearance = 0.15       # per side; 0.1 is tighter than a 0.4 mm nozzle holds reliably
-
-[relief]               # debossed sun on the warmer half of the paddle, snowflake on the cooler half. Debossed so the
-                       # paddle prints face down without supports
-depth = 0.5
-offset = 7.0           # symbol centres from the pivot
